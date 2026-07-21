@@ -5,12 +5,6 @@ track borrowing and returns, and calculate overdue fines — all in one place.
 
 ---
 
-## Screenshots
-
-> _Add screenshots to the `Screenshots/` folder._
-
----
-
 ## Features
 
 | Feature | Description |
@@ -58,21 +52,6 @@ BiblioTrack/
 
 ---
 
-## Setup & Run
-
-### 1. Create the Database
-
-Open MySQL Workbench or your terminal and run:
-
-```sql
-source database/library_db.sql
-```
-
-This creates the `library_db` database, all tables, and loads sample books.
-
-### 2. Set Your MySQL Password
-
-Edit `src/main/java/com/library/db/DBConnection.java`:
 
 ```java
 private static final String USER     = "root";

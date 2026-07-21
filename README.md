@@ -1,101 +1,50 @@
 # 📚 BiblioTrack – Library Management System
 
-A clean desktop application for small libraries to manage their book catalogue,
-track borrowing and returns, and calculate overdue fines — all in one place.
-
----
+BiblioTrack is a Java desktop application designed to help small libraries manage their daily activities. It allows librarians to organize books, keep track of borrowed and returned items, and manage the library catalogue in a simple and efficient way.
 
 ## Features
 
-| Feature | Description |
-|---|---|
-| 🔐 Login | Secure staff login (admin / librarian roles) |
-| 📖 Books | Add, edit, delete books from the catalogue |
-| 🔍 Search | Search by title or author instantly |
-| 🟢 Availability | See how many copies are available at a glance |
-| ➕ Borrow | Record who borrowed which book and when it's due |
-| ↩ Return | Mark books as returned with one click |
-| 💰 Fine Calculation | Automatic $0.50 / day overdue fine |
-| 📋 History | Full borrow / return history log |
+- User login
+- Add, edit, and delete books
+- Search books by title or author
+- Borrow and return books
+- Check book availability
+- Calculate overdue fines automatically
+- View borrowing history
 
----
+## Technologies Used
 
-## Technologies
+- Java
+- JavaFX
+- MySQL
+- JDBC
+- Maven
 
-| Layer | Technology |
-|---|---|
-| Language | Java 17 |
-| UI | JavaFX 17 |
-| Database | MySQL 8 |
-| DB Driver | JDBC – MySQL Connector/J 8.0.33 |
-| Build Tool | Maven |
+## Getting Started
 
----
-
-## Project Structure
-
-```
-BiblioTrack/
-├── pom.xml
-├── database/
-│   └── library_db.sql          ← run this first
-├── src/main/
-│   ├── java/com/library/
-│   │   ├── Main.java
-│   │   ├── db/DBConnection.java
-│   │   ├── model/              ← Book, BorrowRecord, User
-│   │   ├── dao/                ← BookDAO, BorrowDAO, UserDAO
-│   │   └── controller/         ← one controller per screen
-│   └── resources/fxml/         ← FXML layout files
-└── README.md
-```
-
----
-
-
-```java
-private static final String USER     = "root";
-private static final String PASSWORD = "your_mysql_password";
-```
-
-### 3. Build & Run
-
-```bash
-mvn clean javafx:run
-```
-
-> Requires Java 17+ and Maven installed.
-
----
+1. Create a MySQL database.
+2. Import the `library_db.sql` file into your database.
+3. Update the database username and password in the database connection file.
+4. Build and run the project using Maven or your preferred Java IDE.
 
 ## Default Login
 
-| Field | Value |
-|---|---|
-| Username | `admin` |
-| Password | `admin123` |
+**Username:** `admin`
 
----
+**Password:** `admin123`
 
-## Database Schema
+## Purpose
 
-```sql
-users          (id, username, password, role)
-books          (id, title, author, isbn, category, total_copies, available)
-borrow_records (id, book_id, borrower_name, borrow_date, due_date, return_date, fine, status)
-```
+This project was developed as a learning project to practice Java programming, database management, and desktop application development. It demonstrates the use of CRUD operations, user authentication, and MySQL database integration in a real-world library management scenario.
 
----
+## Future Improvements
 
-## Design Philosophy
-
-- **One class, one job** — models, DAOs, and controllers are fully separated
-- **SQL stays in DAOs** — controllers never touch the database directly
-- **One screen = one FXML + one controller** — easy to find and modify anything
-- **Auto fine calculation** — $0.50 per overdue day, computed automatically at return
-
----
+- Barcode scanning for books
+- Email reminders for overdue books
+- Book reservation system
+- Dashboard with statistics
+- Multiple library branch support
 
 ## License
 
-MIT © 2024 manzifred
+This project is available for educational purposes.

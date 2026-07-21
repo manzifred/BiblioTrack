@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.library.controller.BooksController"
+      spacing="10" style="-fx-padding: 16; -fx-background-color: #ecf0f1;">
+
+    <Label text="Book Management"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <!-- ── SEARCH BAR ─────────────────────────────────────────────── -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search…" prefWidth="220"/>
+        <ComboBox  fx:id="searchType"  prefWidth="100"/>
+        <Button    text="Search"   onAction="#handleSearch"
+                   style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+        <Button    text="Clear"    onAction="#handleClearSearch"
+                   style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- ── TABLE ─────────────────────────────────────────────────── -->
+    <TableView fx:id="bookTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"       text="ID"       prefWidth="40"/>
+            <TableColumn fx:id="colTitle"    text="Title"    prefWidth="200"/>
+            <TableColumn fx:id="colAuthor"   text="Author"   prefWidth="150"/>
+            <TableColumn fx:id="colIsbn"     text="ISBN"     prefWidth="130"/>
+            <TableColumn fx:id="colCategory" text="Category" prefWidth="100"/>
+            <TableColumn fx:id="colCopies"   text="Copies"   prefWidth="60"/>
+            <TableColumn fx:id="colStatus"   text="Status"   prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <!-- ── FORM ──────────────────────────────────────────────────── -->
+    <TitledPane text="Add / Edit Book" expanded="true"
+                style="-fx-background-color: white;">
+        <GridPane hgap="10" vgap="8" style="-fx-padding: 12;">
+            <Label text="Title *"    GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="titleField"    GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="200"/>
+
+            <Label text="Author *"   GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+            <TextField fx:id="authorField"   GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="160"/>
+
+            <Label text="ISBN"       GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="isbnField"     GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <Label text="Category"   GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+            <TextField fx:id="categoryField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+            <Label text="Copies *"   GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="copiesField"   GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="80"/>
+
+            <!-- Buttons -->
+            <HBox spacing="8" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="4">
+                <Button text="Add Book"    onAction="#handleAdd"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+                <Button text="Update"      onAction="#handleUpdate"
+                        style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+                <Button text="Delete"      onAction="#handleDelete"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+                <Button text="Clear Form"  onAction="#handleClear"
+                        style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-background-radius: 4; -fx-cursor: hand;"/>
+            </HBox>
+        </GridPane>
+    </TitledPane>
+
+    <Label fx:id="statusLabel" text="" style="-fx-text-fill: #27ae60;"/>
+</VBox>

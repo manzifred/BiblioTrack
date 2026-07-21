@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.library.controller.ReturnsController"
+      spacing="10" style="-fx-padding: 16; -fx-background-color: #ecf0f1;">
+
+    <Label text="Return a Book"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+
+    <Label text="Select the borrow record and click Return Book. Fines are $0.50 / overdue day."
+           style="-fx-text-fill: #7f8c8d; -fx-font-size: 11px;"/>
+
+    <TableView fx:id="recordTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"         text="ID"          prefWidth="50"/>
+            <TableColumn fx:id="colBook"       text="Book"        prefWidth="220"/>
+            <TableColumn fx:id="colBorrower"   text="Borrower"    prefWidth="150"/>
+            <TableColumn fx:id="colBorrowDate" text="Borrowed On" prefWidth="110"/>
+            <TableColumn fx:id="colDueDate"    text="Due Date"    prefWidth="110"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="↩  Return Selected Book" onAction="#handleReturn"
+                style="-fx-background-color: #e67e22; -fx-text-fill: white;
+                       -fx-font-weight: bold; -fx-background-radius: 4; -fx-cursor: hand; -fx-padding: 8 16;"/>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #2c3e50;"/>
+    </HBox>
+</VBox>
